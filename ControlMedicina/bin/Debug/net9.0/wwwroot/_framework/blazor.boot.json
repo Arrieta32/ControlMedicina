@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ControlMedicina",
   "resources": {
-    "hash": "sha256-o4O9r0P8BnWeYDG8KcBNQooDSCDsCB2E5wUV1CPCJnA=",
+    "hash": "sha256-X4NQ4eKmqblDZrbI6noTCbBgLhj2+yWRHcVxqzkdg8U=",
     "fingerprinting": {
       "Blazored.LocalStorage.rtee5ama0k.wasm": "Blazored.LocalStorage.wasm",
       "Microsoft.AspNetCore.Authorization.qe23mgxr71.wasm": "Microsoft.AspNetCore.Authorization.wasm",
@@ -202,8 +202,8 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "ControlMedicina.zqk8vd6r7t.wasm": "ControlMedicina.wasm",
-      "ControlMedicina.wa13f0zpaf.pdb": "ControlMedicina.pdb"
+      "ControlMedicina.ery5rhcbfe.wasm": "ControlMedicina.wasm",
+      "ControlMedicina.j18ycfmnl0.pdb": "ControlMedicina.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.6m0hb3g78a.js": "sha256-oksVqHEW5dic8ULICrYkuUVNascZfAw7ZPMG45TR/ak="
@@ -414,10 +414,10 @@
       "WindowsBase.g3ep9asl8e.wasm": "sha256-ZNubnH6lgybyHtAdlMT40aDBYT2V7npJIDu1AwBtujs=",
       "mscorlib.l7xs6zruqy.wasm": "sha256-3waJ44t0BBPDuFSBnvKXk4ReWykH4S/GJoncIfrAlvg=",
       "netstandard.97to7qusgy.wasm": "sha256-K2fLR0yH1WiUkzlu09Y2p2sm9BhyhGsoYJBopqdIuV4=",
-      "ControlMedicina.zqk8vd6r7t.wasm": "sha256-Cw4BeHYvr+UNSQptxtDaFHP6JUJi9rFYTxGlokS8yyc="
+      "ControlMedicina.ery5rhcbfe.wasm": "sha256-xmEKGM9+sQvfvooTz6FCYVUUAulE3+GzSI4eoO9FGCA="
     },
     "pdb": {
-      "ControlMedicina.wa13f0zpaf.pdb": "sha256-WAisxDPQpWNW6g/l7uxmLDHRCPMhlXp1YDwOEeDe5T8="
+      "ControlMedicina.j18ycfmnl0.pdb": "sha256-N6XzyJxWCWIh3QuZGWHswU8yyT3wJ5TGzbZPdBj/DZM="
     }
   },
   "cacheBootResources": true,

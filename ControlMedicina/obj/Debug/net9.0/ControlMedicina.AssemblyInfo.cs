@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ControlMedicina")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1aa7a0c5828c6a89eeac20b21e2761f07885b22b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ControlMedicina")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ControlMedicina")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
