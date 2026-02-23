@@ -1,0 +1,9 @@
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.csproj.AssemblyReference.cache
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.AssemblyInfoInputs.cache
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.AssemblyInfo.cs
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.csproj.CoreCompileInputs.cache
+C:\Users\vagrant\Documents\ControlMedicina\ControlMedicina\obj\Debug\net10.0\ControlMedicina.MvcApplicationPartsAssemblyInfo.cache

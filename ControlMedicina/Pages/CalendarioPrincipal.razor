@@ -1,0 +1,223 @@
+@page "/"
+@using ControlMedicina.Models
+@using ControlMedicina.Services
+@inject ProductService ProductService
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button class="icon-button" @onclick="MesAnterior">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <h2>@mesActual.ToString("MMMM yyyy").ToUpper()</h2>
+        <button class="icon-button" @onclick="MesSiguiente">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+
+    <!-- Días de la semana -->
+    <div class="weekdays">
+        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+    </div>
+
+    <!-- Cuadrícula de Días -->
+    <div class="days-grid">
+        @foreach (var offset in Enumerable.Range(0, diaSemanaInicio))
+        {
+            <div class="day-cell empty"></div>
+        }
+        
+        @foreach (var dia in diasDelMes)
+        {
+            var currentDay = dia;
+            var esHoy = currentDay.Date == DateTime.Today;
+            var esSeleccionado = diaSeleccionado == currentDay;
+            var registrosDia = ObtenerRegistrosParaDia(currentDay);
+            
+            <div class="day-cell @(esHoy ? "today" : "") @(esSeleccionado ? "selected" : "")" @onclick="() => SeleccionarDia(currentDay)">
+                <span class="day-number">@currentDay.Day</span>
+                <div class="indicators">
+                    @foreach (var reg in registrosDia.Take(5))
+                    {
+                        var prod = ObtenerProducto(reg.ProductoId);
+                        if (prod != null)
+                        {
+                            <div class="indicator-dot" style="background-color: @prod.ColorHex"></div>
+                        }
+                    }
+                    @if (registrosDia.Count() > 5)
+                    {
+                        <span class="more-dots">+</span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Panel Inferior de Detalles -->
+    <div class="details-panel">
+        @if (diaSeleccionado.HasValue)
+        {
+            <div class="details-header">
+                <h3>Registros de @(diaSeleccionado.Value.Date == DateTime.Today ? "Hoy" : diaSeleccionado.Value.ToString("dd MMM"))</h3>
+                <button class="btn-text" @onclick="AbrirModalSeleccionProducto">
+                    + Añadir Producto
+                </button>
+            </div>
+
+            var registrosSeleccionados = ObtenerRegistrosParaDia(diaSeleccionado.Value).OrderByDescending(r => r.Fecha);
+            if (!registrosSeleccionados.Any())
+            {
+                <p class="no-items">Sin tomas registradas en esta fecha.</p>
+            }
+            else
+            {
+                <div class="registros-list">
+                    @foreach (var reg in registrosSeleccionados)
+                    {
+                        var p = ObtenerProducto(reg.ProductoId);
+                        if (p != null)
+                        {
+                            <div class="registro-item">
+                                <span class="product-color" style="background-color: @p.ColorHex"></span>
+                                <div class="registro-info">
+                                    <strong>@p.Nombre</strong>
+                                    <span class="registro-time">@reg.Fecha.ToString("HH:mm")</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Modal Formulario para Añadir Producto a la Fecha Seleccionada -->
+    @if (mostrarModalAnadir)
+    {
+        <div class="modal-overlay" @onclick="CerrarModalAnadir">
+            <div class="modal-content material-card" @onclick:stopPropagation>
+                <h4>Registrar en @diaSeleccionado?.ToString("dd/MM/yyyy")</h4>
+                <p class="subtitle">Elija el producto que desea registrar:</p>
+                <div class="product-selection-list">
+                    @foreach(var p in todosProductos)
+                    {
+                        <button class="select-product-btn" @onclick="() => ConfirmarAñadir(p)">
+                            <span class="product-color" style="background-color: @p.ColorHex"></span>
+                            <span>@p.Nombre</span>
+                        </button>
+                    }
+                    @if (!todosProductos.Any())
+                    {
+                        <p class="no-items">No hay productos disponibles. Vaya a 'Mis Productos' para crear uno.</p>
+                    }
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-text" @onclick="CerrarModalAnadir">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- FAB Centralizado / Main Button para Registrar Tomas de HOY de forma rapida -->
+    <button class="fab-button-extended" @onclick="RegistrarHoyRapido">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M12 14v4"></path><path d="M10 16h4"></path></svg>
+        <span>Registrar Toma de Hoy</span>
+    </button>
+</div>
+
+@code {
+    private DateTime mesActual = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private List<DateTime> diasDelMes = new();
+    private int diaSemanaInicio;
+    
+    private IEnumerable<Producto> todosProductos = new List<Producto>();
+    private IEnumerable<RegistroToma> todosRegistros = new List<RegistroToma>();
+
+    // Por defecto arranca con el día de hoy seleccionado
+    private DateTime? diaSeleccionado = DateTime.Today;
+    private bool mostrarModalAnadir = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.CargarDatosAsync();
+        todosProductos = ProductService.ObtenerProductos();
+        todosRegistros = ProductService.ObtenerRegistros();
+        GenerarCalendario();
+    }
+
+    private void GenerarCalendario()
+    {
+        diasDelMes.Clear();
+        int daysInMonth = DateTime.DaysInMonth(mesActual.Year, mesActual.Month);
+        for (int i = 1; i <= daysInMonth; i++)
+        {
+            diasDelMes.Add(new DateTime(mesActual.Year, mesActual.Month, i));
+        }
+        
+        var firstDayOfMonth = diasDelMes.First().DayOfWeek;
+        diaSemanaInicio = firstDayOfMonth == DayOfWeek.Sunday ? 6 : (int)firstDayOfMonth - 1;
+    }
+
+    private void MesAnterior()
+    {
+        mesActual = mesActual.AddMonths(-1);
+        GenerarCalendario();
+    }
+
+    private void MesSiguiente()
+    {
+        mesActual = mesActual.AddMonths(1);
+        GenerarCalendario();
+    }
+
+    private void SeleccionarDia(DateTime dia)
+    {
+        diaSeleccionado = dia;
+    }
+
+    private IEnumerable<RegistroToma> ObtenerRegistrosParaDia(DateTime dia)
+    {
+        return todosRegistros.Where(r => r.Fecha.Date == dia.Date);
+    }
+    
+    private Producto? ObtenerProducto(Guid id)
+    {
+        return todosProductos.FirstOrDefault(p => p.Id == id);
+    }
+
+    private void AbrirModalSeleccionProducto()
+    {
+        mostrarModalAnadir = true;
+    }
+
+    private void CerrarModalAnadir()
+    {
+        mostrarModalAnadir = false;
+    }
+
+    private async Task ConfirmarAñadir(Producto p)
+    {
+        var fechaToma = diaSeleccionado ?? DateTime.Today;
+        // Agregamos la hora actual a la fecha seleccionada para tener registros precisos dentro del día
+        var fechaConHora = fechaToma.Date + DateTime.Now.TimeOfDay;
+        
+        await ProductService.RegistrarTomaAsync(p.Id, fechaConHora);
+        
+        // Refrescar registros
+        todosRegistros = ProductService.ObtenerRegistros();
+        mostrarModalAnadir = false;
+        StateHasChanged();
+    }
+
+    private void RegistrarHoyRapido()
+    {
+        // Fuerza la selección visual en hoy y abre el selector de productos
+        diaSeleccionado = DateTime.Today;
+        if(mesActual.Month != DateTime.Today.Month || mesActual.Year != DateTime.Today.Year)
+        {
+            mesActual = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            GenerarCalendario();
+        }
+        mostrarModalAnadir = true;
+    }
+}
